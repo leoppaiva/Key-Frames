@@ -1,0 +1,220 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  font-family: "Open Sans", sans-serif;
+  line-height: 1.6;
+  background-color: #0b0c10;
+  overflow: hidden;
+}
+
+
+.container {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: -2;
+}
+
+
+.slides {
+  display: flex;
+  width: 400%;
+  height: 100%;
+  animation: slide 16s infinite;
+}
+
+
+.slides img {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  transition: 1s;
+}
+
+
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-100vw);
+  }
+  45% {
+    transform: translateX(-100vw);
+  }
+  50% {
+    transform: translateX(-200vw);
+  }
+  70% {
+    transform: translateX(-200vw);
+  }
+  75% {
+    transform: translateX(-300vw);
+  }
+  100% {
+    transform: translateX(-300vw);
+  }
+}
+
+
+.container::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+
+.higher-text {
+  text-align: center;
+  z-index: 2;
+  max-width: 650px;
+  padding: 20px;
+}
+
+
+.higher-text {
+  font-family: "Poppins", sans-serif;
+  color: #ddddd2;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 10px;
+}
+
+
+.neon-text {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 5.5rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #ffffff;
+  text-align: center;
+
+
+  text-shadow:
+    0 0 5px #b8acac,
+    0 0 10px #c0b7b7,
+    0 0 20px #fff,
+    0 0 40px #d9d9d9,
+    0 0 80px #b3b3b3;
+  margin-bottom: 20px;
+}
+
+.clicker {
+  display: inline-block;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 2px;
+  color: #0f0101;
+  background-color: #fffb00;
+  padding: 15px;
+  border-radius: 50px;
+  font-size: 14px;
+  animation: pulse 2s infinite;
+  transition: transform 0.3s ease;
+  align-items: center;
+}
+
+
+.clicker:hover {
+  transform: scale(1.05);
+}
+
+
+@keyframes pulse {
+  50% {
+    transform: scale(1);
+    box-shadow: 0 0 0 20px rgba(0, 235, 199, 0);
+    pulse 1s infinite;
+  }
+  100% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(0, 235, 199, 0);
+    pulse 1s infinite
+  }
+}
+
+
+.loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0b0c10;
+  display: flex;
+  flex-direction:column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  animation: fadeOutLoader 0.5s ease-in-out forwards;
+  animation-delay: 3s;
+}
+
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #1f2833;
+  border-top: 5px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+
+.loader-text {
+  font-family: "Poppins", sans-serif;
+  color: #ffffff;
+  margin-top: 20px;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+@keyframes fadeOutLoader {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
